@@ -114,32 +114,6 @@ app.patch('/api/students/:id', (req, res) => {
     data: student
   });
 });
-// ────────────────────────────────────────────────
-// GET /students          → get all students
-// GET /students/:id      → get one student by id
-app.get('/api/students', (req, res) => {
-  res.status(200).json({
-    success: true,
-    count: mockStudents.length + 1,
-    data: mockStudents
-  });
-});
-
-app.get('/api/students/:id', (req, res) => {
-  const student = findStudentById(req.params.id);
-
-  if (!student) {
-    return res.status(404).json({
-      success: false,
-      message: `Student with id ${req.params.id} not found`
-    });
-  }
-
-  res.status(200).json({
-    success: true,
-    data: student
-  });
-});
 
 // ────────────────────────────────────────────────
 // POST /students         → create new student
@@ -173,6 +147,34 @@ app.post('/api/students', (req, res) => {
     data: newStudent
   });
 });
+// ────────────────────────────────────────────────
+// GET /students          → get all students
+// GET /students/:id      → get one student by id
+app.get('/api/students', (req, res) => {
+  res.status(200).json({
+    success: true,
+    count: mockStudents.length + 1,
+    data: mockStudents
+  });
+});
+
+app.get('/api/students/:id', (req, res) => {
+  const student = findStudentById(req.params.id);
+
+  if (!student) {
+    return res.status(404).json({
+      success: false,
+      message: `Student with id ${req.params.id} not found`
+    });
+  }
+
+  res.status(200).json({
+    success: true,
+    data: student
+  });
+});
+
+
 // ────────────────────────────────────────────────
 // PUT /students/:id      → replace entire student (full update)
 app.put('/api/students/:id', (req, res) => {
