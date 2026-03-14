@@ -10,6 +10,6 @@
 </ul>
 <p>Whilst the main branch has iniƟal files, step001 branch has the changes listed
 above</p>
-<p>For the next step, create and switch to step002. Use this incremental approach so
+<p>For the next step, create and switched to step002 , step003 and step004. Use this incremental approach so
 changes are contained in incremental branches. This makes it easy to revert back to
 any of the stages by switching to the target branch.</p>

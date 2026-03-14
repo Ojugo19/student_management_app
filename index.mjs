@@ -67,28 +67,6 @@ app.get('/api/students', (req, res) => {
 
   res.json(filtered);
 });
-
-// ────────────────────────────────────────────────
-// DELETE /students/:id   → delete a student
-app.delete('/api/students/:id', (req, res) => {
-  const index = mockStudents.findIndex(s => s.id === Number(req.params.id));
-
-  if (index === -1) {
-    return res.status(404).json({
-      success: false,
-      message: `Student with id ${req.params.id} not found`
-    });
-  }
-
-  const deletedStudent = mockStudents.splice(index, 1)[0];
-
-  res.status(200).json({
-    success: true,
-    message: "Student deleted successfully",
-    data: deletedStudent
-  });
-});
-
 // ────────────────────────────────────────────────
 // PATCH /students/:id    → partial update
 app.patch('/api/students/:id', (req, res) => {
@@ -114,6 +92,29 @@ app.patch('/api/students/:id', (req, res) => {
     data: student
   });
 });
+
+
+// ────────────────────────────────────────────────
+// DELETE /students/:id   → delete a student
+app.delete('/api/students/:id', (req, res) => {
+  const index = mockStudents.findIndex(s => s.id === Number(req.params.id));
+
+  if (index === -1) {
+    return res.status(404).json({
+      success: false,
+      message: `Student with id ${req.params.id} not found`
+    });
+  }
+
+  const deletedStudent = mockStudents.splice(index, 1)[0];
+
+  res.status(200).json({
+    success: true,
+    message: "Student deleted successfully",
+    data: deletedStudent
+  });
+});
+
 
 // ────────────────────────────────────────────────
 // POST /students         → create new student
